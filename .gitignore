@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+.angular/
+.idea/
+.idea_backup/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+listaapi_backup/
+*.log
+.DS_Store
+Thumbs.db

@@ -20,7 +20,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: agenda
+        working-directory: frontend
 
     steps:
       - name: Baixar código
@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: agenda/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Instalar dependências
         run: npm ci
@@ -45,7 +45,7 @@ jobs:
       - name: Preparar arquivos
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./agenda/dist/agenda/browser
+          path: ./frontend/dist/agenda/browser
 
       - name: Publicar
         id: deployment
