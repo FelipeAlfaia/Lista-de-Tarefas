@@ -27,6 +27,6 @@ export class TaskSummaryComponent {
   get progress(): number {
     return this.total === 0
       ? 0
-      : Math.round((this.completed / this.total) * 100);
+      : Math.floor((this.completed / this.total) * 100);
   }
 }

@@ -1,3 +1,4 @@
+
 import {
   Component,
   EventEmitter,
@@ -22,9 +23,9 @@ export class TaskCardComponent {
 
   @Output() edit = new EventEmitter<Task>();
 
-  @Output() delete = new EventEmitter<number>();
+  @Output() delete = new EventEmitter<Task['id']>();
 
-  @Output() toggle = new EventEmitter<number>();
+  @Output() toggle = new EventEmitter<Task['id']>();
 
   get priorityLabel(): string {
     const labels = {
@@ -37,10 +38,18 @@ export class TaskCardComponent {
   }
 
   get isOverdue(): boolean {
-    if (this.task.completed) {
+    if (this.task.completed || !this.task.dueDate) {
       return false;
     }
 
-    return new Date(this.task.dueDate) < new Date();
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoje.getDate()).padStart(2, '0');
+
+    const dataAtual = `${ano}-${mes}-${dia}`;
+
+    return this.task.dueDate < dataAtual;
   }
 }
