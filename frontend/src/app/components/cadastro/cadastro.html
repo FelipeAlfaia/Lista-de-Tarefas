@@ -1,132 +1,323 @@
 
 <div class="cadastro-container">
 
-  <div class="cadastro-card">
+  <aside class="brand-panel">
 
-    <div class="cadastro-header">
-      <div class="logo">✓</div>
+    <div class="brand">
 
-      <h1>Minha Agenda</h1>
+      <div class="brand-icon">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+      </div>
 
-      <p>Organize suas tarefas em um só lugar.</p>
+      <strong>Task<span>Flow</span></strong>
+
     </div>
+
+    <div class="brand-content">
+
+      <span class="eyebrow">
+        SEU PRIMEIRO PASSO
+      </span>
+
+      <h1>
+        Grandes conquistas começam com
+        <span>pequenas tarefas.</span>
+      </h1>
+
+      <p>
+        Crie sua conta e transforme a maneira
+        como você organiza sua rotina.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Seu espaço pessoal</strong>
+            <span>Organize suas atividades do seu jeito.</span>
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Privacidade das suas tarefas</strong>
+            <span>Acesse apenas as atividades da sua conta.</span>
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Evolua no seu próprio ritmo</strong>
+            <span>Acompanhe cada etapa do seu progresso.</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer class="brand-footer">
+      <span>TaskFlow &copy; 2026</span>
+      <span>Organize hoje. Conquiste amanhã.</span>
+    </footer>
+
+  </aside>
+
+  <main class="cadastro-panel">
 
     <div class="cadastro-content">
 
-      <h2>Crie sua conta</h2>
+      <div class="mobile-brand">
 
-      <p class="subtitle">
-        Comece a organizar suas tarefas.
-      </p>
+        <div class="mobile-brand-icon">
+          <i class="bi bi-layers" aria-hidden="true"></i>
+        </div>
 
-      <form (ngSubmit)="cadastrar()">
+        <strong>Task<span>Flow</span></strong>
+
+      </div>
+
+      <div class="cadastro-heading">
+
+        <div class="cadastro-icon">
+          <i class="bi bi-person-plus" aria-hidden="true"></i>
+        </div>
+
+        <h2>Crie sua conta</h2>
+
+        <p>Comece sua jornada de produtividade.</p>
+
+      </div>
+
+      <form
+        (ngSubmit)="cadastrar()"
+        [attr.aria-busy]="carregando()">
 
         <div class="form-group">
+
           <label for="nome">Nome completo</label>
 
-          <input
-            id="nome"
-            type="text"
-            name="nome"
-            [(ngModel)]="nome"
-            placeholder="Digite seu nome"
-            autocomplete="name"
-            maxlength="100"
-            required
-          />
+          <div class="input-wrapper">
+
+            <i class="bi bi-person input-icon" aria-hidden="true"></i>
+
+            <input
+              id="nome"
+              type="text"
+              name="nome"
+              [(ngModel)]="nome"
+              placeholder="Digite seu nome"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+
+          </div>
+
         </div>
 
         <div class="form-group">
+
           <label for="email">E-mail</label>
 
-          <input
-            id="email"
-            type="email"
-            name="email"
-            [(ngModel)]="email"
-            placeholder="seuemail@exemplo.com"
-            autocomplete="email"
-            maxlength="150"
-            required
-          />
+          <div class="input-wrapper">
+
+            <i class="bi bi-envelope input-icon" aria-hidden="true"></i>
+
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              maxlength="150"
+              required
+            />
+
+          </div>
+
         </div>
 
         <div class="form-group">
+
           <label for="senha">Senha</label>
 
-          <div class="password-container">
+          <div class="input-wrapper password-wrapper">
+
+            <i class="bi bi-lock input-icon" aria-hidden="true"></i>
 
             <input
               id="senha"
               [type]="mostrarSenha() ? 'text' : 'password'"
               name="senha"
               [(ngModel)]="senha"
-              placeholder="Mínimo de 8 caracteres"
+              placeholder="Crie uma senha"
               autocomplete="new-password"
+              aria-describedby="password-hint"
               required
             />
 
             <button
               type="button"
               class="toggle-password"
-              (click)="alternarSenha()"
-            >
-              {{ mostrarSenha() ? 'Ocultar' : 'Mostrar' }}
+              [attr.aria-label]="mostrarSenha() ? 'Ocultar senhas' : 'Mostrar senhas'"
+              [attr.title]="mostrarSenha() ? 'Ocultar senhas' : 'Mostrar senhas'"
+              (click)="alternarSenha()">
+
+              <i
+                class="bi"
+                [class.bi-eye]="!mostrarSenha()"
+                [class.bi-eye-slash]="mostrarSenha()"
+                aria-hidden="true">
+              </i>
+
             </button>
 
           </div>
 
-          <small class="password-hint">
+          <small
+            id="password-hint"
+            class="password-hint"
+            [class.valid]="senha.length >= 8">
+
+            <i
+              class="bi"
+              [class.bi-check-circle-fill]="senha.length >= 8"
+              [class.bi-info-circle]="senha.length < 8"
+              aria-hidden="true">
+            </i>
+
             Utilize pelo menos 8 caracteres.
+
           </small>
+
         </div>
 
         <div class="form-group">
+
           <label for="confirmarSenha">Confirmar senha</label>
 
-          <input
-            id="confirmarSenha"
-            [type]="mostrarSenha() ? 'text' : 'password'"
-            name="confirmarSenha"
-            [(ngModel)]="confirmarSenha"
-            placeholder="Repita sua senha"
-            autocomplete="new-password"
-            required
-          />
+          <div
+            class="input-wrapper confirmation-wrapper"
+            [class.match]="confirmarSenha.length > 0 && senha === confirmarSenha"
+            [class.mismatch]="confirmarSenha.length > 0 && senha !== confirmarSenha">
+
+            <i class="bi bi-lock-fill input-icon" aria-hidden="true"></i>
+
+            <input
+              id="confirmarSenha"
+              [type]="mostrarSenha() ? 'text' : 'password'"
+              name="confirmarSenha"
+              [(ngModel)]="confirmarSenha"
+              placeholder="Repita sua senha"
+              autocomplete="new-password"
+              [attr.aria-invalid]="confirmarSenha.length > 0 && senha !== confirmarSenha"
+              required
+            />
+
+            @if (confirmarSenha.length > 0) {
+
+              <i
+                class="bi confirmation-icon"
+                [class.bi-check-circle-fill]="senha === confirmarSenha"
+                [class.bi-exclamation-circle-fill]="senha !== confirmarSenha"
+                aria-hidden="true">
+              </i>
+
+            }
+
+          </div>
+
+          @if (confirmarSenha.length > 0) {
+
+            <small
+              class="password-hint"
+              [class.valid]="senha === confirmarSenha"
+              [class.invalid]="senha !== confirmarSenha"
+              aria-live="polite">
+
+              {{ senha === confirmarSenha
+                ? 'As senhas coincidem.'
+                : 'As senhas não coincidem.' }}
+
+            </small>
+
+          }
+
         </div>
 
         @if (mensagemErro()) {
+
           <div class="error-message" role="alert">
-            {{ mensagemErro() }}
+
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+
+            <span>{{ mensagemErro() }}</span>
+
           </div>
+
         }
 
         <button
           type="submit"
           class="cadastro-button"
-          [disabled]="carregando()"
-        >
+          [disabled]="carregando()">
+
           @if (carregando()) {
-            <span class="spinner"></span>
+
+            <span class="spinner" aria-hidden="true"></span>
+
             Criando conta...
+
           } @else {
+
             Criar conta
+
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
           }
+
         </button>
 
       </form>
 
       <div class="login-link">
+
         Já possui uma conta?
+
         <a routerLink="/login">Entrar</a>
+
+      </div>
+
+      <div class="security-info">
+
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+
+        <span>Suas tarefas são privadas e protegidas.</span>
+
       </div>
 
     </div>
 
-  </div>
-
-  <footer>
-    Minha Agenda &copy; 2026
-  </footer>
+  </main>
 
 </div>

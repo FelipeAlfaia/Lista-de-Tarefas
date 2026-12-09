@@ -1,41 +1,145 @@
 
 <div class="login-container">
 
-  <div class="login-card">
+  <aside class="brand-panel">
 
-    <div class="login-header">
-      <div class="logo">✓</div>
+    <div class="brand">
 
-      <h1>Minha Agenda</h1>
+      <div class="brand-icon">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+      </div>
 
-      <p>Organize suas tarefas em um só lugar.</p>
+      <strong>Task<span>Flow</span></strong>
+
     </div>
+
+    <div class="brand-content">
+
+      <span class="eyebrow">
+        PRODUTIVIDADE SIMPLIFICADA
+      </span>
+
+      <h1>
+        Organize sua rotina.
+        <span>Alcance seus objetivos.</span>
+      </h1>
+
+      <p>
+        Transforme seus planos em conquistas,
+        uma tarefa de cada vez.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-list-check" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Organize suas atividades</strong>
+            <span>Todas as suas tarefas em um só lugar.</span>
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-flag" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Defina suas prioridades</strong>
+            <span>Concentre-se no que realmente importa.</span>
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <strong>Acompanhe seu progresso</strong>
+            <span>Visualize suas conquistas diariamente.</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer class="brand-footer">
+      <span>TaskFlow &copy; 2026</span>
+      <span>Organize hoje. Conquiste amanhã.</span>
+    </footer>
+
+  </aside>
+
+  <main class="login-panel">
 
     <div class="login-content">
 
-      <h2>Bem-vindo de volta!</h2>
-      <p class="subtitle">Entre na sua conta para continuar.</p>
+      <div class="mobile-brand">
 
-      <form (ngSubmit)="entrar()">
+        <div class="mobile-brand-icon">
+          <i class="bi bi-layers" aria-hidden="true"></i>
+        </div>
+
+        <strong>Task<span>Flow</span></strong>
+
+      </div>
+
+      <div class="login-heading">
+
+        <div class="login-icon">
+          <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+        </div>
+
+        <h2>Bem-vindo de volta!</h2>
+
+        <p>Entre na sua conta para continuar.</p>
+
+      </div>
+
+      <form
+        (ngSubmit)="entrar()"
+        [attr.aria-busy]="carregando()">
 
         <div class="form-group">
+
           <label for="email">E-mail</label>
 
-          <input
-            id="email"
-            type="email"
-            name="email"
-            [(ngModel)]="email"
-            placeholder="seuemail@exemplo.com"
-            autocomplete="email"
-            required
-          />
+          <div class="input-wrapper">
+
+            <i class="bi bi-envelope input-icon" aria-hidden="true"></i>
+
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              required
+            />
+
+          </div>
+
         </div>
 
         <div class="form-group">
+
           <label for="senha">Senha</label>
 
-          <div class="password-container">
+          <div class="input-wrapper password-wrapper">
+
+            <i class="bi bi-lock input-icon" aria-hidden="true"></i>
 
             <input
               id="senha"
@@ -50,46 +154,78 @@
             <button
               type="button"
               class="toggle-password"
-              (click)="alternarSenha()"
-            >
-              {{ mostrarSenha() ? 'Ocultar' : 'Mostrar' }}
+              [attr.aria-label]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
+              [attr.title]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
+              (click)="alternarSenha()">
+
+              <i
+                class="bi"
+                [class.bi-eye]="!mostrarSenha()"
+                [class.bi-eye-slash]="mostrarSenha()"
+                aria-hidden="true">
+              </i>
+
             </button>
 
           </div>
+
         </div>
 
         @if (mensagemErro()) {
+
           <div class="error-message" role="alert">
-            {{ mensagemErro() }}
+
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+
+            <span>{{ mensagemErro() }}</span>
+
           </div>
+
         }
 
         <button
           type="submit"
           class="login-button"
-          [disabled]="carregando()"
-        >
+          [disabled]="carregando()">
+
           @if (carregando()) {
-            <span class="spinner"></span>
+
+            <span class="spinner" aria-hidden="true"></span>
+
             Entrando...
+
           } @else {
+
             Entrar
+
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
           }
+
         </button>
 
       </form>
 
       <div class="register-link">
+
         Não possui uma conta?
-        <a routerLink="/cadastro">Criar conta</a>
+
+        <a routerLink="/cadastro">
+          Criar conta
+        </a>
+
+      </div>
+
+      <div class="security-info">
+
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+
+        <span>Suas tarefas são privadas e protegidas.</span>
+
       </div>
 
     </div>
 
-  </div>
-
-  <footer>
-    Minha Agenda &copy; 2026
-  </footer>
+  </main>
 
 </div>
