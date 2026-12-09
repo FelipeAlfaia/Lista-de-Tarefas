@@ -1,3 +1,4 @@
+
 import {
   Component,
   EventEmitter,
@@ -12,11 +13,15 @@ import {
 } from '@angular/forms';
 
 import { Task } from '../../models/task.model';
+import { DatePickerComponent } from '../date-picker/date-picker';
 
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    DatePickerComponent
+  ],
   templateUrl: './task-form.html',
   styleUrl: './task-form.scss'
 })
@@ -33,7 +38,10 @@ export class TaskFormComponent {
   constructor(private fb: FormBuilder) {
 
     this.form = this.fb.group({
-      title: ['', Validators.required],
+      title: ['', [
+        Validators.required,
+        Validators.maxLength(150)
+      ]],
       description: [''],
       category: ['Estudos', Validators.required],
       priority: ['media', Validators.required],
@@ -55,13 +63,7 @@ export class TaskFormComponent {
 
     } else {
 
-      this.form.reset({
-        title: '',
-        description: '',
-        category: 'Estudos',
-        priority: 'media',
-        dueDate: ''
-      });
+      this.resetForm();
 
     }
   }
@@ -73,7 +75,15 @@ export class TaskFormComponent {
       return;
     }
 
-    this.save.emit(this.form.getRawValue() as Omit<Task, 'id'>);
+    this.save.emit({
+      ...this.form.getRawValue(),
+      completed: this.editingTask?.completed ?? false
+    } as Omit<Task, 'id'>);
+
+    this.resetForm();
+  }
+
+  private resetForm(): void {
 
     this.form.reset({
       title: '',

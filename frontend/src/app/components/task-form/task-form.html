@@ -1,23 +1,41 @@
+
 <div class="form">
 
   <div class="form-header">
 
-    <div>
-      <h2>
-        {{ editingTask ? 'Editar tarefa' : 'Nova tarefa' }}
-      </h2>
+    <div class="form-heading">
 
-      <p>
-        Preencha as informações abaixo.
-      </p>
+      <div class="header-icon">
+        <i
+          class="bi"
+          [class.bi-clipboard-plus]="!editingTask"
+          [class.bi-pencil-square]="editingTask"
+          aria-hidden="true">
+        </i>
+      </div>
+
+      <div>
+        <h2>
+          {{ editingTask ? 'Editar tarefa' : 'Nova tarefa' }}
+        </h2>
+
+        <p>
+          {{ editingTask
+            ? 'Atualize as informações da tarefa.'
+            : 'Organize sua próxima atividade.' }}
+        </p>
+      </div>
+
     </div>
 
     <button
       class="close"
       type="button"
+      title="Fechar formulário"
+      aria-label="Fechar formulário"
       (click)="cancel.emit()">
 
-      ×
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
 
     </button>
 
@@ -27,33 +45,65 @@
 
     <div class="field">
 
-      <label>Título</label>
+      <label for="task-title">
+        <i class="bi bi-type" aria-hidden="true"></i>
+        Título
+        <span class="required">*</span>
+      </label>
 
       <input
+        id="task-title"
         type="text"
         formControlName="title"
-        placeholder="Ex.: Estudar matemática">
+        maxlength="150"
+        placeholder="Ex.: Estudar matemática"
+        aria-required="true"
+        [class.invalid]="form.controls.title.invalid && form.controls.title.touched">
+
+      @if (form.controls.title.invalid && form.controls.title.touched) {
+        <span class="field-error">
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+          Informe o título da tarefa.
+        </span>
+      }
 
     </div>
 
     <div class="field">
 
-      <label>Descrição</label>
+      <div class="label-row">
+
+        <label for="task-description">
+          <i class="bi bi-text-paragraph" aria-hidden="true"></i>
+          Descrição
+        </label>
+
+        <span class="optional">Opcional</span>
+
+      </div>
 
       <textarea
+        id="task-description"
         formControlName="description"
-        placeholder="Descreva a tarefa...">
+        placeholder="Descreva os detalhes da tarefa...">
       </textarea>
 
     </div>
 
-    <div class="row">
+    <div class="field">
 
-      <div class="field">
+      <label for="task-category">
+        <i class="bi bi-folder" aria-hidden="true"></i>
+        Categoria
+        <span class="required">*</span>
+      </label>
 
-        <label>Categoria</label>
+      <div class="select-wrapper">
 
-        <select formControlName="category">
+        <select
+          id="task-category"
+          formControlName="category"
+          aria-required="true">
 
           <option value="Estudos">Estudos</option>
           <option value="Trabalhos">Trabalhos</option>
@@ -61,33 +111,100 @@
 
         </select>
 
-      </div>
-
-      <div class="field">
-
-        <label>Prioridade</label>
-
-        <select formControlName="priority">
-
-          <option value="baixa">Baixa</option>
-          <option value="media">Média</option>
-          <option value="alta">Alta</option>
-
-        </select>
+        <i
+          class="bi bi-chevron-down select-arrow"
+          aria-hidden="true">
+        </i>
 
       </div>
 
     </div>
+
+    <fieldset class="field priority-field">
+
+      <legend>
+        <i class="bi bi-flag" aria-hidden="true"></i>
+        Prioridade
+        <span class="required">*</span>
+      </legend>
+
+      <div class="priority-options">
+
+        <label
+          class="priority-option low"
+          [class.selected]="form.controls.priority.value === 'baixa'">
+
+          <input
+            type="radio"
+            formControlName="priority"
+            value="baixa">
+
+          <i class="bi bi-flag" aria-hidden="true"></i>
+
+          <span>Baixa</span>
+
+        </label>
+
+        <label
+          class="priority-option medium"
+          [class.selected]="form.controls.priority.value === 'media'">
+
+          <input
+            type="radio"
+            formControlName="priority"
+            value="media">
+
+          <i class="bi bi-flag-fill" aria-hidden="true"></i>
+
+          <span>Média</span>
+
+        </label>
+
+        <label
+          class="priority-option high"
+          [class.selected]="form.controls.priority.value === 'alta'">
+
+          <input
+            type="radio"
+            formControlName="priority"
+            value="alta">
+
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+
+          <span>Alta</span>
+
+        </label>
+
+      </div>
+
+    </fieldset>
 
     <div class="field">
 
-      <label>Prazo</label>
+      <label for="task-deadline">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        Prazo
+        <span class="required">*</span>
+      </label>
 
-      <input
-        type="date"
-        formControlName="dueDate">
+      <app-date-picker
+        formControlName="dueDate"
+        [class.invalid-date]="form.controls.dueDate.invalid && form.controls.dueDate.touched">
+      </app-date-picker>
+
+      @if (form.controls.dueDate.invalid && form.controls.dueDate.touched) {
+        <span class="field-error">
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+          Informe o prazo da tarefa.
+        </span>
+      }
 
     </div>
+
+    <span class="required-info">
+      <span class="required">*</span>
+      Campos obrigatórios
+    </span>
 
     <div class="form-actions">
 
@@ -96,6 +213,7 @@
         class="cancel"
         (click)="cancel.emit()">
 
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
         Cancelar
 
       </button>
@@ -103,6 +221,13 @@
       <button
         type="submit"
         class="save">
+
+        <i
+          class="bi"
+          [class.bi-check-lg]="editingTask"
+          [class.bi-plus-circle]="!editingTask"
+          aria-hidden="true">
+        </i>
 
         {{ editingTask ? 'Salvar alterações' : 'Adicionar tarefa' }}
 

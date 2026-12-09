@@ -1,0 +1,151 @@
+<div class="date-picker">
+
+  <button
+    id="task-deadline"
+    type="button"
+    class="date-trigger"
+    [class.opened]="opened"
+    [disabled]="disabled"
+    [attr.aria-expanded]="opened"
+    aria-label="Selecionar prazo"
+    (click)="toggleCalendar()">
+
+    <span
+      class="date-value"
+      [class.placeholder]="!value">
+
+      {{ formattedValue || 'Selecione uma data' }}
+
+    </span>
+
+    <i class="bi bi-calendar3" aria-hidden="true"></i>
+
+  </button>
+
+  @if (opened) {
+
+    <div class="calendar">
+
+      <div class="calendar-header">
+
+        <button
+          type="button"
+          class="navigation"
+          title="Mês anterior"
+          aria-label="Mês anterior"
+          (click)="changeMonth(-1)">
+
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+
+        </button>
+
+        <select
+          aria-label="Mês"
+          [value]="month"
+          (change)="selectMonth($any($event.target).value)">
+
+          @for (name of months; track $index) {
+            <option
+              [value]="$index"
+              [selected]="month === $index">
+              {{ name }}
+            </option>
+          }
+
+        </select>
+
+        <select
+          aria-label="Ano"
+          [value]="year"
+          (change)="selectYear($any($event.target).value)">
+
+          @for (item of years; track item) {
+            <option
+              [value]="item"
+              [selected]="year === item">
+              {{ item }}
+            </option>
+          }
+
+        </select>
+
+        <button
+          type="button"
+          class="navigation"
+          title="Próximo mês"
+          aria-label="Próximo mês"
+          (click)="changeMonth(1)">
+
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+
+        </button>
+
+      </div>
+
+      <div class="weekdays">
+
+        @for (weekday of weekdays; track $index) {
+          <span>{{ weekday }}</span>
+        }
+
+      </div>
+
+      <div class="calendar-days">
+
+        @for (day of days; track $index) {
+
+          @if (day !== null) {
+
+            <button
+              type="button"
+              class="day"
+              [class.today]="isToday(day)"
+              [class.selected]="isSelected(day)"
+              [attr.aria-pressed]="isSelected(day)"
+              [attr.aria-label]="day + ' de ' + months[month] + ' de ' + year"
+              (click)="selectDay(day)">
+
+              {{ day }}
+
+            </button>
+
+          } @else {
+
+            <span class="empty-day"></span>
+
+          }
+
+        }
+
+      </div>
+
+      <div class="calendar-footer">
+
+        <button
+          type="button"
+          class="clear-button"
+          (click)="clear()">
+
+          <i class="bi bi-x-circle" aria-hidden="true"></i>
+          Limpar
+
+        </button>
+
+        <button
+          type="button"
+          class="today-button"
+          (click)="selectToday()">
+
+          <i class="bi bi-calendar-check" aria-hidden="true"></i>
+          Hoje
+
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
+
