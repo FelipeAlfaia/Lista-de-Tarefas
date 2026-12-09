@@ -1,0 +1,132 @@
+
+<div class="cadastro-container">
+
+  <div class="cadastro-card">
+
+    <div class="cadastro-header">
+      <div class="logo">✓</div>
+
+      <h1>Minha Agenda</h1>
+
+      <p>Organize suas tarefas em um só lugar.</p>
+    </div>
+
+    <div class="cadastro-content">
+
+      <h2>Crie sua conta</h2>
+
+      <p class="subtitle">
+        Comece a organizar suas tarefas.
+      </p>
+
+      <form (ngSubmit)="cadastrar()">
+
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+
+          <input
+            id="nome"
+            type="text"
+            name="nome"
+            [(ngModel)]="nome"
+            placeholder="Digite seu nome"
+            autocomplete="name"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            maxlength="150"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+
+          <div class="password-container">
+
+            <input
+              id="senha"
+              [type]="mostrarSenha() ? 'text' : 'password'"
+              name="senha"
+              [(ngModel)]="senha"
+              placeholder="Mínimo de 8 caracteres"
+              autocomplete="new-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="alternarSenha()"
+            >
+              {{ mostrarSenha() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+
+          </div>
+
+          <small class="password-hint">
+            Utilize pelo menos 8 caracteres.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar senha</label>
+
+          <input
+            id="confirmarSenha"
+            [type]="mostrarSenha() ? 'text' : 'password'"
+            name="confirmarSenha"
+            [(ngModel)]="confirmarSenha"
+            placeholder="Repita sua senha"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        @if (mensagemErro()) {
+          <div class="error-message" role="alert">
+            {{ mensagemErro() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="cadastro-button"
+          [disabled]="carregando()"
+        >
+          @if (carregando()) {
+            <span class="spinner"></span>
+            Criando conta...
+          } @else {
+            Criar conta
+          }
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Já possui uma conta?
+        <a routerLink="/login">Entrar</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    Minha Agenda &copy; 2026
+  </footer>
+
+</div>

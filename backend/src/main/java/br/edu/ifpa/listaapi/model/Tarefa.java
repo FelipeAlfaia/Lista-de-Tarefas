@@ -3,6 +3,7 @@ package br.edu.ifpa.listaapi.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDate;
 
 @Entity
@@ -40,4 +41,9 @@ public class Tarefa {
     @NotNull
     @Column(nullable = false)
     private Boolean completed = false;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 }

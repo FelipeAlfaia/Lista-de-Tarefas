@@ -1,0 +1,95 @@
+
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="logo">✓</div>
+
+      <h1>Minha Agenda</h1>
+
+      <p>Organize suas tarefas em um só lugar.</p>
+    </div>
+
+    <div class="login-content">
+
+      <h2>Bem-vindo de volta!</h2>
+      <p class="subtitle">Entre na sua conta para continuar.</p>
+
+      <form (ngSubmit)="entrar()">
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+
+          <div class="password-container">
+
+            <input
+              id="senha"
+              [type]="mostrarSenha() ? 'text' : 'password'"
+              name="senha"
+              [(ngModel)]="senha"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="alternarSenha()"
+            >
+              {{ mostrarSenha() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+
+          </div>
+        </div>
+
+        @if (mensagemErro()) {
+          <div class="error-message" role="alert">
+            {{ mensagemErro() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="carregando()"
+        >
+          @if (carregando()) {
+            <span class="spinner"></span>
+            Entrando...
+          } @else {
+            Entrar
+          }
+        </button>
+
+      </form>
+
+      <div class="register-link">
+        Não possui uma conta?
+        <a routerLink="/cadastro">Criar conta</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    Minha Agenda &copy; 2026
+  </footer>
+
+</div>
