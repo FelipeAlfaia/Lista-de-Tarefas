@@ -1,17 +1,11 @@
+
 <article
   class="task-card"
   [class.completed]="task.completed">
 
-@if (task.completed) {
-  <span class="completed-badge">
-    <span class="check">✓</span>
-    Concluída
-  </span>
-}
+  <div class="task-top">
 
-  <div class="task-content">
-
-    <div class="task-top">
+    <div class="task-tags">
 
       <span class="category">
         {{ task.category }}
@@ -23,55 +17,97 @@
         [class.medium]="task.priority === 'media'"
         [class.low]="task.priority === 'baixa'">
 
+        <span class="priority-dot"></span>
         {{ priorityLabel }}
 
       </span>
 
     </div>
 
+    @if (task.completed) {
+      <span class="status completed-status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        Concluída
+      </span>
+    } @else {
+      <span class="status pending-status">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        Pendente
+      </span>
+    }
+
+  </div>
+
+  <div class="task-content">
+
     <h3>{{ task.title }}</h3>
 
-    <p>{{ task.description }}</p>
+    @if (task.description) {
+      <p>{{ task.description }}</p>
+    }
+
+  </div>
+
+  <div class="task-footer">
 
     <div class="deadline">
 
-      <span>
-        Prazo: {{ task.dueDate | date:'dd/MM/yyyy' }}
+      <span class="deadline-date">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        {{ task.dueDate | date:'dd/MM/yyyy' }}
       </span>
 
       @if (isOverdue) {
-        <strong>Atrasada</strong>
+        <strong class="overdue">
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+          Atrasada
+        </strong>
       }
 
     </div>
 
-  </div>
+    <div class="actions">
 
-  <div class="actions">
+      <button
+        type="button"
+        class="action-button complete"
+        [class.reopen]="task.completed"
+        [attr.title]="task.completed ? 'Reabrir tarefa' : 'Concluir tarefa'"
+        [attr.aria-label]="task.completed ? 'Reabrir tarefa' : 'Concluir tarefa'"
+        (click)="toggle.emit(task.id)">
 
-    <button
-      class="complete"
-      (click)="toggle.emit(task.id)">
+        <i
+          class="bi"
+          [class.bi-check-circle]="!task.completed"
+          [class.bi-arrow-counterclockwise]="task.completed"
+          aria-hidden="true">
+        </i>
 
-      {{ task.completed ? 'Reabrir' : 'Concluir' }}
+      </button>
 
-    </button>
+      <button
+        type="button"
+        class="action-button edit"
+        title="Editar tarefa"
+        aria-label="Editar tarefa"
+        (click)="edit.emit(task)">
 
-    <button
-      class="edit"
-      (click)="edit.emit(task)">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i>
 
-      Editar
+      </button>
 
-    </button>
+      <button
+        type="button"
+        class="action-button delete"
+        title="Excluir tarefa"
+        aria-label="Excluir tarefa"
+        (click)="delete.emit(task.id)">
 
-    <button
-      class="delete"
-      (click)="delete.emit(task.id)">
+        <i class="bi bi-trash3" aria-hidden="true"></i>
 
-      Excluir
+      </button>
 
-    </button>
+    </div>
 
   </div>
 
