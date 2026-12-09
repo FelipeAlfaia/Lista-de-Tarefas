@@ -1,18 +1,99 @@
+
 <section class="summary">
 
-  <div class="summary-item">
-    <span class="label">Total</span>
-    <strong>{{ total }}</strong>
+  <div class="summary-grid">
+
+    <div class="summary-item total">
+
+      <div class="summary-icon">
+        <i class="bi bi-clipboard-data" aria-hidden="true"></i>
+      </div>
+
+      <div class="summary-info">
+        <span class="label">Total</span>
+        <strong>{{ total }}</strong>
+      </div>
+
+    </div>
+
+    <div class="summary-item pending">
+
+      <div class="summary-icon">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+      </div>
+
+      <div class="summary-info">
+        <span class="label">Pendentes</span>
+        <strong>{{ pending }}</strong>
+      </div>
+
+    </div>
+
+    <div class="summary-item completed">
+
+      <div class="summary-icon">
+        <i class="bi bi-check-circle" aria-hidden="true"></i>
+      </div>
+
+      <div class="summary-info">
+        <span class="label">Concluídas</span>
+        <strong>{{ completed }}</strong>
+      </div>
+
+    </div>
+
   </div>
 
-  <div class="summary-item">
-    <span class="label">Pendentes</span>
-    <strong>{{ pending }}</strong>
-  </div>
+  <div class="progress-card">
 
-  <div class="summary-item">
-    <span class="label">Concluídas</span>
-    <strong>{{ completed }}</strong>
+    <div class="progress-header">
+
+      <div class="progress-title">
+        <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+        <span>Seu progresso</span>
+      </div>
+
+      <strong
+        class="progress-percentage"
+        [class.finished]="progress === 100">
+        {{ progress }}%
+      </strong>
+
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Progresso das tarefas"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="progress">
+
+      <div
+        class="progress-fill"
+        [class.finished]="progress === 100"
+        [style.width.%]="progress">
+      </div>
+
+    </div>
+
+    <div class="progress-footer">
+
+      @if (total === 0) {
+        <span>Adicione tarefas para acompanhar seu progresso.</span>
+      } @else if (progress === 100) {
+        <span class="success-message">
+          <i class="bi bi-trophy" aria-hidden="true"></i>
+          Parabéns! Todas as tarefas foram concluídas.
+        </span>
+      } @else {
+        <span>
+          {{ completed }} de {{ total }} tarefas concluídas.
+        </span>
+      }
+
+    </div>
+
   </div>
 
 </section>

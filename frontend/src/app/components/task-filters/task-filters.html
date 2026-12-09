@@ -1,61 +1,150 @@
+
 <section class="filters">
 
-  <div class="filter">
-    <label>Status</label>
+  <div class="filters-header">
 
-    <select
-      [(ngModel)]="filters.status"
-      (change)="changeFilters()">
+    <div class="filters-heading">
 
-      <option value="todas">Todas</option>
-      <option value="pendentes">Pendentes</option>
-      <option value="concluidas">Concluídas</option>
+      <div class="heading-icon">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+      </div>
 
-    </select>
+      <div>
+        <h3>Filtros e ordenação</h3>
+        <p>Encontre suas tarefas rapidamente.</p>
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="reset-button"
+      [disabled]="activeFilters === 0"
+      (click)="resetFilters()">
+
+      <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+      Limpar
+
+    </button>
+
   </div>
 
-  <div class="filter">
-    <label>Categoria</label>
+  <div class="filters-grid">
 
-    <select
-      [(ngModel)]="filters.category"
-      (change)="changeFilters()">
+    <div class="filter">
 
-      <option value="todas">Todas</option>
-      <option value="Estudos">Estudos</option>
-      <option value="Trabalhos">Trabalhos</option>
-      <option value="Pessoal">Pessoal</option>
+      <label for="filter-status">
+        <i class="bi bi-check-circle" aria-hidden="true"></i>
+        Status
+      </label>
 
-    </select>
+      <div class="select-wrapper">
+
+        <select
+          id="filter-status"
+          [(ngModel)]="filters.status"
+          (ngModelChange)="changeFilters()">
+
+          <option value="todas">Todas</option>
+          <option value="pendentes">Pendentes</option>
+          <option value="concluidas">Concluídas</option>
+
+        </select>
+
+        <i class="bi bi-chevron-down select-arrow" aria-hidden="true"></i>
+
+      </div>
+
+    </div>
+
+    <div class="filter">
+
+      <label for="filter-category">
+        <i class="bi bi-folder" aria-hidden="true"></i>
+        Categoria
+      </label>
+
+      <div class="select-wrapper">
+
+        <select
+          id="filter-category"
+          [(ngModel)]="filters.category"
+          (ngModelChange)="changeFilters()">
+
+          <option value="todas">Todas</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Trabalhos">Trabalhos</option>
+          <option value="Pessoal">Pessoal</option>
+
+        </select>
+
+        <i class="bi bi-chevron-down select-arrow" aria-hidden="true"></i>
+
+      </div>
+
+    </div>
+
+    <div class="filter">
+
+      <label for="filter-priority">
+        <i class="bi bi-flag" aria-hidden="true"></i>
+        Prioridade
+      </label>
+
+      <div class="select-wrapper">
+
+        <select
+          id="filter-priority"
+          [(ngModel)]="filters.priority"
+          (ngModelChange)="changeFilters()">
+
+          <option value="todas">Todas</option>
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+
+        </select>
+
+        <i class="bi bi-chevron-down select-arrow" aria-hidden="true"></i>
+
+      </div>
+
+    </div>
+
+    <div class="filter">
+
+      <label for="filter-sort">
+        <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+        Ordenar
+      </label>
+
+      <div class="select-wrapper">
+
+        <select
+          id="filter-sort"
+          [(ngModel)]="filters.sort"
+          (ngModelChange)="changeFilters()">
+
+          <option value="recentes">Mais recentes</option>
+          <option value="prazo">Prazo</option>
+          <option value="prioridade">Prioridade</option>
+
+        </select>
+
+        <i class="bi bi-chevron-down select-arrow" aria-hidden="true"></i>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div class="filter">
-    <label>Prioridade</label>
-
-    <select
-      [(ngModel)]="filters.priority"
-      (change)="changeFilters()">
-
-      <option value="todas">Todas</option>
-      <option value="baixa">Baixa</option>
-      <option value="media">Média</option>
-      <option value="alta">Alta</option>
-
-    </select>
-  </div>
-
-  <div class="filter">
-    <label>Ordenar</label>
-
-    <select
-      [(ngModel)]="filters.sort"
-      (change)="changeFilters()">
-
-      <option value="recentes">Mais recentes</option>
-      <option value="prazo">Prazo</option>
-      <option value="prioridade">Prioridade</option>
-
-    </select>
-  </div>
+  @if (activeFilters > 0) {
+    <div class="active-filters">
+      <i class="bi bi-funnel-fill" aria-hidden="true"></i>
+      {{ activeFilters }}
+      {{ activeFilters === 1 ? 'configuração alterada' : 'configurações alteradas' }}
+    </div>
+  }
 
 </section>

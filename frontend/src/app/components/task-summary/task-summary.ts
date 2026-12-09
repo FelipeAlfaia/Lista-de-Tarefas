@@ -1,3 +1,4 @@
+
 import { Component, Input } from '@angular/core';
 import { Task } from '../../models/task.model';
 
@@ -20,6 +21,12 @@ export class TaskSummaryComponent {
   }
 
   get pending(): number {
-    return this.tasks.filter(task => !task.completed).length;
+    return this.total - this.completed;
+  }
+
+  get progress(): number {
+    return this.total === 0
+      ? 0
+      : Math.round((this.completed / this.total) * 100);
   }
 }

@@ -1,3 +1,4 @@
+
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -26,7 +27,27 @@ export class TaskFiltersComponent {
     sort: 'recentes'
   };
 
+  get activeFilters(): number {
+    return [
+      this.filters.status !== 'todas',
+      this.filters.category !== 'todas',
+      this.filters.priority !== 'todas',
+      this.filters.sort !== 'recentes'
+    ].filter(Boolean).length;
+  }
+
   changeFilters(): void {
-    this.filtersChange.emit(this.filters);
+    this.filtersChange.emit({ ...this.filters });
+  }
+
+  resetFilters(): void {
+    this.filters = {
+      status: 'todas',
+      category: 'todas',
+      priority: 'todas',
+      sort: 'recentes'
+    };
+
+    this.changeFilters();
   }
 }
