@@ -1,0 +1,465 @@
+<div class="profile-page">
+
+  <header class="profile-header">
+    <div class="header-container">
+
+      <a routerLink="/tarefas" class="brand">
+        <div class="brand-icon">
+          <i class="bi bi-layers"></i>
+        </div>
+
+        <span class="brand-name">
+          Task<span>Flow</span>
+        </span>
+      </a>
+
+      <a routerLink="/tarefas" class="back-button">
+        <i class="bi bi-arrow-left"></i>
+        <span>Voltar às tarefas</span>
+      </a>
+
+    </div>
+  </header>
+
+  <main class="profile-container">
+
+    <div class="page-heading">
+      <span class="eyebrow">
+        <i class="bi bi-person-gear"></i>
+        CONFIGURAÇÕES DA CONTA
+      </span>
+
+      <h1>Minha conta</h1>
+
+      <p>
+        Gerencie suas informações pessoais e mantenha
+        sua conta segura.
+      </p>
+    </div>
+
+    @if (carregando()) {
+
+      <div class="state-card">
+        <div class="spinner"></div>
+        <h3>Carregando seu perfil</h3>
+        <p>Aguarde enquanto buscamos suas informações.</p>
+      </div>
+
+    } @else if (erroCarregamento()) {
+
+      <div class="state-card">
+        <div class="state-icon error-icon">
+          <i class="bi bi-exclamation-circle"></i>
+        </div>
+
+        <h3>Não foi possível carregar o perfil</h3>
+        <p>{{ erroCarregamento() }}</p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="carregarPerfil()"
+        >
+          <i class="bi bi-arrow-clockwise"></i>
+          Tentar novamente
+        </button>
+      </div>
+
+    } @else if (usuario(); as conta) {
+
+      <section class="account-card">
+
+        <div class="account-decoration"></div>
+
+        <div class="account-content">
+
+          <div class="avatar">
+            {{ iniciais }}
+          </div>
+
+          <div class="account-info">
+            <span class="account-label">CONTA PESSOAL</span>
+            <h2>{{ conta.nome }}</h2>
+            <p>{{ conta.email }}</p>
+
+            <span class="account-status">
+              <span class="status-dot"></span>
+              Sessão autenticada
+            </span>
+          </div>
+
+        </div>
+
+        <div class="account-shield">
+          <i class="bi bi-shield-check"></i>
+        </div>
+
+      </section>
+
+      <div class="settings-grid">
+
+        <section class="settings-card">
+
+          <div class="card-heading">
+
+            <div class="section-icon">
+              <i class="bi bi-person"></i>
+            </div>
+
+            <div>
+              <h2>Informações pessoais</h2>
+              <p>Atualize seus dados de identificação.</p>
+            </div>
+
+          </div>
+
+          <form
+            class="settings-form"
+            (ngSubmit)="salvarPerfil()"
+            novalidate
+          >
+
+            <fieldset
+              [disabled]="salvandoPerfil() || salvandoSenha()"
+            >
+
+              <div class="form-group">
+
+                <label for="nome">Nome completo</label>
+
+                <div class="input-wrapper">
+                  <i class="bi bi-person"></i>
+
+                  <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    [(ngModel)]="nome"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Seu nome completo"
+                    required
+                  />
+                </div>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="email">E-mail</label>
+
+                <div class="input-wrapper">
+                  <i class="bi bi-envelope"></i>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    [(ngModel)]="email"
+                    maxlength="150"
+                    autocomplete="email"
+                    placeholder="Seu endereço de e-mail"
+                    required
+                  />
+                </div>
+
+                <span class="field-hint">
+                  Este e-mail será utilizado para acessar sua conta.
+                </span>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="senhaPerfil">
+                  Confirme sua senha atual
+                </label>
+
+                <div class="input-wrapper">
+
+                  <i class="bi bi-lock"></i>
+
+                  <input
+                    id="senhaPerfil"
+                    name="senhaPerfil"
+                    [type]="mostrarSenhaPerfil() ? 'text' : 'password'"
+                    [(ngModel)]="senhaPerfil"
+                    autocomplete="current-password"
+                    placeholder="Digite sua senha atual"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-label]="mostrarSenhaPerfil() ? 'Ocultar senha' : 'Mostrar senha'"
+                    (click)="mostrarSenhaPerfil.set(!mostrarSenhaPerfil())"
+                  >
+                    <i
+                      class="bi"
+                      [class.bi-eye]="!mostrarSenhaPerfil()"
+                      [class.bi-eye-slash]="mostrarSenhaPerfil()"
+                    ></i>
+                  </button>
+
+                </div>
+
+              </div>
+
+            </fieldset>
+
+            @if (erroPerfil()) {
+              <div class="feedback error" role="alert">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span>{{ erroPerfil() }}</span>
+              </div>
+            }
+
+            @if (sucessoPerfil()) {
+              <div class="feedback success" role="status">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>{{ sucessoPerfil() }}</span>
+              </div>
+            }
+
+            <div class="form-actions">
+
+              <button
+                type="button"
+                class="secondary-button"
+                (click)="cancelarAlteracoes()"
+                [disabled]="salvandoPerfil() || salvandoSenha()"
+              >
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="primary-button"
+                [disabled]="salvandoPerfil() || salvandoSenha() || !alteracoesPendentes"
+              >
+
+                @if (salvandoPerfil()) {
+                  <span class="button-spinner"></span>
+                  Salvando...
+                } @else {
+                  <i class="bi bi-check2"></i>
+                  Salvar alterações
+                }
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+        <section class="settings-card">
+
+          <div class="card-heading">
+
+            <div class="section-icon security-icon">
+              <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <div>
+              <h2>Segurança da conta</h2>
+              <p>Gerencie sua senha de acesso.</p>
+            </div>
+
+          </div>
+
+          <form
+            class="settings-form"
+            (ngSubmit)="alterarSenha()"
+            novalidate
+          >
+
+            <fieldset
+              [disabled]="salvandoPerfil() || salvandoSenha()"
+            >
+
+              <div class="form-group">
+
+                <label for="senhaAtual">Senha atual</label>
+
+                <div class="input-wrapper">
+
+                  <i class="bi bi-lock"></i>
+
+                  <input
+                    id="senhaAtual"
+                    name="senhaAtual"
+                    [type]="mostrarSenhaAtual() ? 'text' : 'password'"
+                    [(ngModel)]="senhaAtual"
+                    autocomplete="current-password"
+                    placeholder="Digite sua senha atual"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-label]="mostrarSenhaAtual() ? 'Ocultar senha' : 'Mostrar senha'"
+                    (click)="mostrarSenhaAtual.set(!mostrarSenhaAtual())"
+                  >
+                    <i
+                      class="bi"
+                      [class.bi-eye]="!mostrarSenhaAtual()"
+                      [class.bi-eye-slash]="mostrarSenhaAtual()"
+                    ></i>
+                  </button>
+
+                </div>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="novaSenha">Nova senha</label>
+
+                <div class="input-wrapper">
+
+                  <i class="bi bi-key"></i>
+
+                  <input
+                    id="novaSenha"
+                    name="novaSenha"
+                    [type]="mostrarNovaSenha() ? 'text' : 'password'"
+                    [(ngModel)]="novaSenha"
+                    autocomplete="new-password"
+                    placeholder="Digite sua nova senha"
+                    minlength="8"
+                    maxlength="72"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-label]="mostrarNovaSenha() ? 'Ocultar nova senha' : 'Mostrar nova senha'"
+                    (click)="mostrarNovaSenha.set(!mostrarNovaSenha())"
+                  >
+                    <i
+                      class="bi"
+                      [class.bi-eye]="!mostrarNovaSenha()"
+                      [class.bi-eye-slash]="mostrarNovaSenha()"
+                    ></i>
+                  </button>
+
+                </div>
+
+                <span class="field-hint">
+                  Utilize pelo menos 8 caracteres.
+                </span>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="confirmarSenha">
+                  Confirmar nova senha
+                </label>
+
+                <div class="input-wrapper">
+
+                  <i class="bi bi-shield-check"></i>
+
+                  <input
+                    id="confirmarSenha"
+                    name="confirmarSenha"
+                    [type]="mostrarConfirmacao() ? 'text' : 'password'"
+                    [(ngModel)]="confirmarSenha"
+                    autocomplete="new-password"
+                    placeholder="Repita a nova senha"
+                    maxlength="72"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-label]="mostrarConfirmacao() ? 'Ocultar confirmação' : 'Mostrar confirmação'"
+                    (click)="mostrarConfirmacao.set(!mostrarConfirmacao())"
+                  >
+                    <i
+                      class="bi"
+                      [class.bi-eye]="!mostrarConfirmacao()"
+                      [class.bi-eye-slash]="mostrarConfirmacao()"
+                    ></i>
+                  </button>
+
+                </div>
+
+              </div>
+
+            </fieldset>
+
+            @if (erroSenha()) {
+              <div class="feedback error" role="alert">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span>{{ erroSenha() }}</span>
+              </div>
+            }
+
+            @if (sucessoSenha()) {
+              <div class="feedback success" role="status">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>{{ sucessoSenha() }}</span>
+              </div>
+            }
+
+            <div class="form-actions">
+
+              <button
+                type="submit"
+                class="primary-button"
+                [disabled]="salvandoSenha() || salvandoPerfil()"
+              >
+
+                @if (salvandoSenha()) {
+                  <span class="button-spinner"></span>
+                  Alterando...
+                } @else {
+                  <i class="bi bi-shield-check"></i>
+                  Alterar senha
+                }
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      </div>
+
+      <div class="security-notice">
+
+        <div class="notice-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div>
+          <h3>Sua segurança importa</h3>
+          <p>
+            Suas senhas são protegidas com BCrypt.
+            Nunca compartilhe suas credenciais de acesso.
+          </p>
+        </div>
+
+      </div>
+
+    }
+
+  </main>
+
+  <footer class="profile-footer">
+    <span>TaskFlow</span>
+    <span class="footer-dot"></span>
+    Gerenciamento de conta
+  </footer>
+
+</div>

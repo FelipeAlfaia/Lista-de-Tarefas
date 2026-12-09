@@ -56,13 +56,8 @@ public class SecurityConfig {
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // Endpoints protegidos por JWT
-                        .requestMatchers(
-                                "/api/tarefas",
-                                "/api/tarefas/**"
-                        ).authenticated()
-
-                        // Bloquear demais requisicoes
+                        .requestMatchers("/api/tarefas", "/api/tarefas/**").authenticated()
+                        .requestMatchers("/api/usuarios/me", "/api/usuarios/me/senha").authenticated()
                         .anyRequest().denyAll()
                 )
 

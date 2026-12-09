@@ -21,3 +21,14 @@ export interface Usuario {
     nome: string;
     email: string;
 }
+
+export interface AtualizarUsuarioRequest {
+    nome: string;
+    email: string;
+    senhaAtual: string;
+}
+
+export interface AlterarSenhaRequest {
+    senhaAtual: string;
+    novaSenha: string;
+}

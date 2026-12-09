@@ -510,3 +510,67 @@ h1 {
     animation: none;
   }
 }
+
+.user-info {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.user-info:hover {
+  background: #f5f3ff;
+  border-color: #e0e7ff;
+}
+
+.user-info:hover .user-avatar {
+  background: #e0e7ff;
+  border-color: #c7d2fe;
+}
+
+.user-info:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+}
+
+.profile-arrow {
+  margin-left: 4px;
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.user-info:hover .profile-arrow {
+  color: #4f46e5;
+  transform: translateX(3px);
+}
+
+@media (max-width: 650px) {
+  .user-info {
+    padding: 6px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-info,
+  .profile-arrow {
+    transition: none;
+  }
+
+  .user-info:hover .profile-arrow {
+    transform: none;
+  }
+}

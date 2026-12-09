@@ -1,9 +1,9 @@
-
 import { Routes } from '@angular/router';
 
 import { Login } from './components/login/login';
 import { Cadastro } from './components/cadastro/cadastro';
 import { Tarefas } from './components/tarefas/tarefas';
+import { Perfil } from './pages/perfil/perfil';
 
 import { authGuard } from './guards/auth.guard';
 
@@ -28,6 +28,12 @@ export const routes: Routes = [
   {
     path: 'tarefas',
     component: Tarefas,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'perfil',
+    component: Perfil,
     canActivate: [authGuard]
   },
 

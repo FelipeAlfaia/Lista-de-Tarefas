@@ -1,6 +1,5 @@
-
 import { Component, signal, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Task } from '../../models/task.model';
@@ -23,6 +22,7 @@ import { TaskCardComponent } from '../task-card/task-card';
   standalone: true,
 
   imports: [
+    RouterLink,
     TaskSummaryComponent,
     TaskFiltersComponent,
     TaskFormComponent,

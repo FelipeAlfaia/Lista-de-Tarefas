@@ -8,7 +8,9 @@ import {
   LoginRequest,
   CadastroRequest,
   AuthResponse,
-  Usuario
+  Usuario,
+  AtualizarUsuarioRequest,
+  AlterarSenhaRequest
 } from '../models/auth.model';
 
 @Injectable({
@@ -20,13 +22,14 @@ export class AuthService {
 
   private readonly apiUrl = `${environment.apiUrl}/auth`;
 
+  private readonly usuarioUrl = `${environment.apiUrl}/usuarios/me`;
+
   private readonly storageKey = 'agenda_auth';
 
   private sessao = signal<AuthResponse | null>(
     this.recuperarSessao()
   );
 
-  // Realizar login
   login(dados: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(
       `${this.apiUrl}/login`,
@@ -36,7 +39,6 @@ export class AuthService {
     );
   }
 
-  // Cadastrar novo usuario
   cadastrar(dados: CadastroRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(
       `${this.apiUrl}/cadastro`,
@@ -46,7 +48,60 @@ export class AuthService {
     );
   }
 
-  // Salvar sessao
+  consultarPerfil(): Observable<Usuario> {
+    const token = this.getToken();
+
+    return this.http.get<Usuario>(
+      this.usuarioUrl
+    ).pipe(
+      tap(usuario => this.atualizarSessao(usuario, token))
+    );
+  }
+
+  atualizarPerfil(
+    dados: AtualizarUsuarioRequest
+  ): Observable<Usuario> {
+    const token = this.getToken();
+
+    return this.http.put<Usuario>(
+      this.usuarioUrl,
+      dados
+    ).pipe(
+      tap(usuario => this.atualizarSessao(usuario, token))
+    );
+  }
+
+  alterarSenha(
+    dados: AlterarSenhaRequest
+  ): Observable<void> {
+    return this.http.put<void>(
+      `${this.usuarioUrl}/senha`,
+      dados
+    );
+  }
+
+  private atualizarSessao(
+    usuario: Usuario,
+    token: string | null
+  ): void {
+    const sessaoAtual = this.sessao();
+
+    if (
+      !sessaoAtual ||
+      !token ||
+      sessaoAtual.token !== token ||
+      sessaoAtual.id !== usuario.id
+    ) {
+      return;
+    }
+
+    this.salvarSessao({
+      ...sessaoAtual,
+      nome: usuario.nome,
+      email: usuario.email
+    });
+  }
+
   private salvarSessao(resposta: AuthResponse): void {
     sessionStorage.setItem(
       this.storageKey,
@@ -56,7 +111,6 @@ export class AuthService {
     this.sessao.set(resposta);
   }
 
-  // Recuperar sessao
   private recuperarSessao(): AuthResponse | null {
     const dados = sessionStorage.getItem(this.storageKey);
 
@@ -72,7 +126,6 @@ export class AuthService {
     }
   }
 
-  // Obter token JWT
   getToken(): string | null {
     const token = this.sessao()?.token;
 
@@ -103,7 +156,6 @@ export class AuthService {
     }
   }
 
-  // Obter usuario autenticado
   getUsuario(): Usuario | null {
     const sessao = this.sessao();
 
@@ -118,12 +170,10 @@ export class AuthService {
     };
   }
 
-  // Verificar autenticacao
   isAuthenticated(): boolean {
     return this.getToken() !== null;
   }
 
-  // Encerrar sessao
   logout(): void {
     sessionStorage.removeItem(this.storageKey);
     this.sessao.set(null);

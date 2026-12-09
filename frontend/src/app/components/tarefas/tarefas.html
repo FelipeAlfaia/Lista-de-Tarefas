@@ -17,28 +17,38 @@
 
     <div class="account">
 
-      <div class="user-info">
+  <a
+    routerLink="/perfil"
+    class="user-info"
+    title="Gerenciar minha conta"
+    aria-label="Acessar meu perfil"
+  >
 
-        <div class="user-avatar">
-          {{ iniciaisUsuario }}
-        </div>
+    <div class="user-avatar">
+      {{ iniciaisUsuario }}
+    </div>
 
-        <div class="user-details">
+    <div class="user-details">
 
-          <strong>{{ usuario?.nome }}</strong>
+      <strong>{{ usuario?.nome }}</strong>
 
-          <span class="user-email">
-            {{ usuario?.email }}
-          </span>
+      <span class="user-email">
+        {{ usuario?.email }}
+      </span>
 
-          <span class="account-status">
-            <span class="status-dot"></span>
-            Conta conectada
-          </span>
+      <span class="account-status">
+        <span class="status-dot"></span>
+        Conta conectada
+      </span>
 
-        </div>
+    </div>
 
-      </div>
+    <i
+      class="bi bi-chevron-right profile-arrow"
+      aria-hidden="true"
+    ></i>
+
+  </a>
 
       <button
         type="button"
