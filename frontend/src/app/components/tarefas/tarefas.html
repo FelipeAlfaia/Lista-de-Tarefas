@@ -1,46 +1,71 @@
 
 <div class="page">
 
-  <div class="user-bar">
+  <nav class="user-bar" aria-label="Conta e aplicação">
 
-    <div class="user-info">
+    <div class="brand">
 
-      <div class="user-avatar">
-        {{ usuario?.nome?.charAt(0)?.toUpperCase() || 'U' }}
+      <div class="brand-icon">
+        <i class="bi bi-layers" aria-hidden="true"></i>
       </div>
 
-      <div class="user-details">
-
-        <strong>{{ usuario?.nome }}</strong>
-
-        <span>{{ usuario?.email }}</span>
-
+      <div class="brand-details">
+        <strong>Task<span>Flow</span></strong>
       </div>
 
     </div>
 
-    <button
-      type="button"
-      class="logout-button"
-      (click)="logout()">
+    <div class="account">
 
-      Sair da conta
+      <div class="user-info">
 
-    </button>
+        <div class="user-avatar">
+          {{ iniciaisUsuario }}
+        </div>
 
-  </div>
+        <div class="user-details">
+
+          <strong>{{ usuario?.nome }}</strong>
+
+          <span class="user-email">
+            {{ usuario?.email }}
+          </span>
+
+          <span class="account-status">
+            <span class="status-dot"></span>
+            Conta conectada
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="logout-button"
+        title="Sair da conta"
+        (click)="logout()">
+
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+
+        <span>Sair</span>
+
+      </button>
+
+    </div>
+
+  </nav>
 
   <header class="header">
 
-    <div>
+    <div class="header-content">
 
       <span class="eyebrow">
-        ORGANIZAÇÃO
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        MEU PAINEL
       </span>
 
-      <h1>
-        Minhas tarefas
-      </h1>
+      <h1>Minhas tarefas</h1>
 
       <p>
         Organize suas atividades e acompanhe seu progresso.
@@ -54,7 +79,9 @@
       [disabled]="carregando()"
       (click)="openNewTask()">
 
-      + Nova tarefa
+      <i class="bi bi-plus-circle" aria-hidden="true"></i>
+
+      Nova tarefa
 
     </button>
 
@@ -70,6 +97,8 @@
           class="loading-spinner"
           aria-hidden="true">
         </div>
+
+        <h3>Preparando seu painel</h3>
 
         <p>Carregando suas tarefas...</p>
 
@@ -87,12 +116,21 @@
 
       <div class="tasks-header">
 
-        <h2>
-          Tarefas
-        </h2>
+        <div class="tasks-heading">
 
-        <span>
-          {{ filteredTasks().length }} tarefa(s)
+          <div class="tasks-icon">
+            <i class="bi bi-list-task" aria-hidden="true"></i>
+          </div>
+
+          <h2>Suas tarefas</h2>
+
+        </div>
+
+        <span class="task-count">
+
+          {{ filteredTasks().length }}
+          {{ filteredTasks().length === 1 ? 'tarefa' : 'tarefas' }}
+
         </span>
 
       </div>
@@ -118,13 +156,46 @@
 
         <div class="empty">
 
-          <h3>
-            Nenhuma tarefa encontrada
-          </h3>
+          <div class="empty-icon">
 
-          <p>
-            Tente alterar os filtros ou adicione uma nova tarefa.
-          </p>
+            <i
+              class="bi"
+              [class.bi-clipboard]="tasks().length === 0"
+              [class.bi-search]="tasks().length > 0"
+              aria-hidden="true">
+            </i>
+
+          </div>
+
+          @if (tasks().length === 0) {
+
+            <h3>Comece a organizar sua rotina</h3>
+
+            <p>
+              Você ainda não possui tarefas.
+              Adicione sua primeira atividade.
+            </p>
+
+            <button
+              type="button"
+              class="new-task empty-action"
+              (click)="openNewTask()">
+
+              <i class="bi bi-plus-circle" aria-hidden="true"></i>
+
+              Criar primeira tarefa
+
+            </button>
+
+          } @else {
+
+            <h3>Nenhuma tarefa encontrada</h3>
+
+            <p>
+              Experimente alterar os filtros para encontrar suas tarefas.
+            </p>
+
+          }
 
         </div>
 
@@ -133,6 +204,17 @@
     }
 
   </main>
+
+  <footer class="page-footer">
+
+    <span>
+      <i class="bi bi-layers" aria-hidden="true"></i>
+      TaskFlow
+    </span>
+
+    <p>Organize hoje. Conquiste amanhã.</p>
+
+  </footer>
 
 </div>
 
@@ -144,6 +226,9 @@
 
     <div
       class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="editingTask ? 'Editar tarefa' : 'Nova tarefa'"
       (click)="$event.stopPropagation()">
 
       <app-task-form

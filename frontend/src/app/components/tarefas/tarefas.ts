@@ -44,6 +44,24 @@ export class Tarefas {
   readonly carregando = this.taskService.loading;
 
   usuario = this.authService.getUsuario();
+  get iniciaisUsuario(): string {
+    const nome = this.usuario?.nome?.trim();
+
+    if (!nome) {
+      return 'U';
+    }
+
+    const partes = nome.split(/\s+/);
+
+    if (partes.length === 1) {
+      return partes[0].slice(0, 2).toUpperCase();
+    }
+
+    return (
+      partes[0].charAt(0) +
+      partes[partes.length - 1].charAt(0)
+    ).toUpperCase();
+  }  
 
   tasks = signal<Task[]>([]);
 
