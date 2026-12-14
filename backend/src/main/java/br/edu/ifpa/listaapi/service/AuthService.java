@@ -17,9 +17,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthService {
 
     private final UsuarioRepository usuarioRepository;
@@ -69,6 +71,8 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
 
+        long inicioTotal = System.nanoTime();
+
         String email = request.email()
                 .trim()
                 .toLowerCase(Locale.ROOT);
@@ -78,18 +82,44 @@ public class AuthService {
             throw credenciaisInvalidas();
         }
 
+        long inicioBanco = System.nanoTime();
+
         Usuario usuario = usuarioRepository
                 .findByEmail(email)
                 .orElseThrow(this::credenciaisInvalidas);
 
-        if (!passwordEncoder.matches(
+        long tempoBanco = (System.nanoTime() - inicioBanco) / 1_000_000;
+
+        long inicioBCrypt = System.nanoTime();
+
+        boolean senhaValida = passwordEncoder.matches(
                 request.senha(),
                 usuario.getSenhaHash()
-        )) {
+        );
+
+        long tempoBCrypt = (System.nanoTime() - inicioBCrypt) / 1_000_000;
+
+        if (!senhaValida) {
             throw credenciaisInvalidas();
         }
 
-        return gerarResposta(usuario);
+        long inicioJWT = System.nanoTime();
+
+        AuthResponse resposta = gerarResposta(usuario);
+
+        long tempoJWT = (System.nanoTime() - inicioJWT) / 1_000_000;
+
+        long tempoTotal = (System.nanoTime() - inicioTotal) / 1_000_000;
+
+        log.info(
+                "LOGIN PERFORMANCE | Banco: {} ms | BCrypt: {} ms | JWT: {} ms | Total: {} ms",
+                tempoBanco,
+                tempoBCrypt,
+                tempoJWT,
+                tempoTotal
+        );
+
+        return resposta;
     }
 
     private AuthResponse gerarResposta(Usuario usuario) {
