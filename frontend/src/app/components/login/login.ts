@@ -6,6 +6,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
+import { HealthService } from '../../services/health.service';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ export class Login {
 
   private authService = inject(AuthService);
   private router = inject(Router);
+  readonly healthService = inject(HealthService);
 
   email = '';
   senha = '';

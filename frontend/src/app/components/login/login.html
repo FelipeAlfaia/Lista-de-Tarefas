@@ -107,6 +107,53 @@
 
       </div>
 
+      <div class="server-status" role="status" aria-live="polite">
+
+        @switch (healthService.status()) {
+
+          @case ('starting') {
+            <div class="status-content status-starting">
+
+              <span class="server-spinner" aria-hidden="true"></span>
+
+              <div>
+                <strong>Inicializando servidor</strong>
+                <span>A primeira conexão pode levar alguns instantes.</span>
+              </div>
+
+            </div>
+          }
+
+          @case ('ready') {
+            <div class="status-content status-ready">
+
+              <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+
+              <div>
+                <strong>Servidor conectado</strong>
+                <span>Conexão estabelecida com sucesso.</span>
+              </div>
+
+            </div>
+          }
+
+          @case ('unavailable') {
+            <div class="status-content status-unavailable">
+
+              <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+
+              <div>
+                <strong>Conexão não confirmada</strong>
+                <span>Você ainda pode tentar entrar.</span>
+              </div>
+
+            </div>
+          }
+
+        }
+
+      </div>
+
       <form
         (ngSubmit)="entrar()"
         [attr.aria-busy]="carregando()">

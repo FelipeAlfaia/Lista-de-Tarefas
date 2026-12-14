@@ -1,4 +1,3 @@
-
 import { inject } from '@angular/core';
 
 import {
@@ -22,7 +21,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  if (req.url.startsWith(`${environment.apiUrl}/auth/`)) {
+  if (
+    req.url.startsWith(`${environment.apiUrl}/auth/`) ||
+    (req.method === 'GET' && req.url === `${environment.apiUrl}/health`)
+  ) {
     return next(req);
   }
 

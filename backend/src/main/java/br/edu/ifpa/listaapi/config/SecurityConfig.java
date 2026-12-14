@@ -58,6 +58,7 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/tarefas", "/api/tarefas/**").authenticated()
                         .requestMatchers("/api/usuarios/me", "/api/usuarios/me/senha").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .anyRequest().denyAll()
                 )
 
